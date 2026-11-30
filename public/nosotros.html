@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | MundoDanza</title>
+  <link rel="icon" type="image/png" href="cumbia.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- MODAL ANIMADO DEL OSITO Y LA PUERTA (ENTRADA Y SALIDA) -->
+  <div id="door-modal" class="door-modal-overlay">
+    <div class="door-card">
+      <div class="door-frame">
+        <div class="room-background">✨</div>
+        <div id="door-leaf" class="door-leaf">
+          <div class="door-knob"></div>
+        </div>
+        <div id="bear-character" class="bear-character">🐻</div>
+      </div>
+      <p id="door-modal-message" class="door-modal-text"></p>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN RESPONSIVE CON MENÚ HAMBURGUESA -->
+  <header>
+    <div class="logo">
+      <img src="cumbia.png" alt="Logo MundoDanza" class="logo-img">
+      <span>MundoDanza</span>
+    </div>
+
+    <button class="menu-toggle" id="btn-hamburger" aria-label="Abrir menú">☰</button>
+
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="index.html" data-key="nav_home">Inicio</a></li>
+        <li><a href="nosotros.html" class="active" data-key="nav_about">Nosotros</a></li>
+        <li><a href="danza.html" data-key="nav_dance">Foro</a></li>
+        <li><a href="contacto.html" data-key="nav_contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <select id="languageSelect" onchange="changeLanguage(this.value)">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
+      </select>
+
+      <button id="themeToggle" onclick="toggleTheme()" class="btn-theme animated-btn">🌙 Dark</button>
+
+      <button id="btn-logout" onclick="logout()" class="btn-logout-styled animated-btn" style="display: none;" data-key="nav_logout">
+        🚪 Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CABECERA DE LA PÁGINA -->
+    <section style="text-align: center; margin-bottom: 2rem;">
+      <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-secundario); font-weight: 600;">Nuestra Esencia</span>
+      <h1 data-key="about_title" style="font-size: 2.5rem; margin: 0.5rem 0;">Sobre MundoDanza</h1>
+      <p data-key="about_desc" style="max-width: 650px; margin: 0 auto; font-size: 1rem;">
+        Un espacio dedicado a fusionar la gracia técnica del ballet clásico con la riqueza del folklore panameño.
+      </p>
+    </section>
+
+    <!-- INFORMACIÓN INSTITUCIONAL: INFORMACIÓN GENERAL, MISIÓN Y VISIÓN -->
+    <section class="aesthetic-card" style="margin-bottom: 2.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        
+        <!-- INFORMACIÓN GENERAL -->
+        <div style="padding: 0.5rem;">
+          <h3 style="color: var(--color-primario); font-size: 1.3rem; margin-top: 0; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🩰</span> ¿Quiénes Somos?
+          </h3>
+          <p style="font-size: 0.92rem; line-height: 1.6; color: var(--color-texto); margin: 0;">
+            <strong>MundoDanza</strong> es una plataforma académica e interactiva que promueve la enseñanza, difusión y valoración de las artes del movimiento en Panamá, conectando tradiciones folclóricas con estándares internacionales de danza clásica.
+          </p>
+        </div>
+
+        <!-- MISIÓN -->
+        <div style="padding: 0.5rem;">
+          <h3 style="color: var(--color-secundario); font-size: 1.3rem; margin-top: 0; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🎯</span> Misión
+          </h3>
+          <p style="font-size: 0.92rem; line-height: 1.6; color: var(--color-texto); margin: 0;">
+            Preservar el patrimonio cultural folclórico panameño y perfeccionar la formación técnica en ballet mediante talleres formativos, recursos multimedia e interacciones digitales accesibles para toda la comunidad.
+          </p>
+        </div>
+
+        <!-- VISIÓN -->
+        <div style="padding: 0.5rem;">
+          <h3 style="color: var(--color-primario); font-size: 1.3rem; margin-top: 0; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🌟</span> Visión
+          </h3>
+          <p style="font-size: 0.92rem; line-height: 1.6; color: var(--color-texto); margin: 0;">
+            Ser la plataforma digital referente en Panamá para la proyección artística y educativa de la danza, inspirando a nuevas generaciones a salvaguardar nuestras raíces y alcanzar la excelencia escénica.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEO INSTITUCIONAL CONTROLADO CON BOTÓN PROPIO (LAB 6 - PARTE C) -->
+    <section class="aesthetic-card" style="max-width: 750px; margin: 0 auto 3rem auto; text-align: center;">
+      <h3 style="color: var(--color-primario); margin-bottom: 1rem;">🎬 Presentación Folklórica e Institucional</h3>
+      
+      <div style="position: relative; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 1rem; background: #000;">
+        <video id="El Gallo y La Gallina.mp4" style="width: 100%; height: auto; display: block;" poster="El Gallo y La Gallina.mp4">
+          <source src="El Gallo y La Gallina.mp4" type="video/mp4">
+          Tu navegador no soporta el formato de video.
+        </video>
+      </div>
+
+      <button id="btn-video-nosotros" class="btn-submit animated-btn" style="width: auto; padding: 0.6rem 2rem;">
+        ▶ Reproducir Video
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 MundoDanza - Preservando el arte y la tradición.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/jquery.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estilos | MundoDanza</title>
+  <link rel="icon" type="image/png" href="cumbia.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- MODAL ANIMADO DEL OSITO Y LA PUERTA -->
+  <div id="door-modal" class="door-modal-overlay">
+    <div class="door-card">
+      <div class="door-frame">
+        <div class="room-background">✨</div>
+        <div id="door-leaf" class="door-leaf">
+          <div class="door-knob"></div>
+        </div>
+        <div id="bear-character" class="bear-character">🐻</div>
+      </div>
+      <p id="door-modal-message" class="door-modal-text"></p>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">
+      <img src="cumbia.png" alt="Logo MundoDanza" class="logo-img">
+      <span>MundoDanza</span>
+    </div>
+
+    <button class="menu-toggle" id="btn-hamburger" aria-label="Abrir menú">☰</button>
+
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="index.html" data-key="nav_home">Inicio</a></li>
+        <li><a href="nosotros.html" data-key="nav_about">Nosotros</a></li>
+        <li><a href="danza.html" class="active" data-key="nav_dance">Foro</a></li>
+        <li><a href="contacto.html" data-key="nav_contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <select id="languageSelect" onchange="changeLanguage(this.value)">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
+      </select>
+
+      <button id="themeToggle" onclick="toggleTheme()" class="btn-theme animated-btn">🌙 Dark</button>
+
+      <button id="btn-logout" onclick="logout()" class="btn-logout-styled animated-btn" style="display: none;" data-key="nav_logout">
+        🚪 Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section style="text-align: center; margin-bottom: 2rem;">
+      <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-secundario); font-weight: 600;">Expresión e Historia</span>
+      <h1 data-key="dance_hero_title" style="font-size: 2.5rem; margin: 0.5rem 0;">Estilos de Danza y Tradición</h1>
+      <p data-key="dance_hero_desc" style="max-width: 650px; margin: 0 auto; font-size: 1rem;">
+        Desde la elegancia del ballet clásico hasta el orgullo folclórico panameño. Explora, calcula tu cotización y aprende.
+      </p>
+    </section>
+
+    <!-- CALCULADORA DE TALLERES DINÁMICOS -->
+    <section class="aesthetic-card" style="margin-bottom: 3rem;">
+      <h2 style="color: var(--color-primario); font-size: 1.8rem; margin-bottom: 0.8rem;">
+        Oferta de Talleres Especiales & Calculadora de Inscripción
+      </h2>
+      
+      <p style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        Selecciona los talleres que deseas tomar e indica el número de alumnos para calcular el total automáticamente:
+      </p>
+
+      <div id="contenedor-menu" class="talleres-grid"></div>
+
+      <div id="calculadora-resumen" class="calc-box">
+        <h3 style="color: var(--color-secundario); margin-top: 0;">🧮 Resumen de Inscripción</h3>
+        <ul id="lista-talleres-seleccionados" style="list-style: none; padding: 0; margin: 1rem 0;">
+          <li style="color: #777; font-style: italic;">No has seleccionado ningún taller aún. Haz clic en "Seleccionar Taller".</li>
+        </ul>
+        <hr style="border: 0; border-top: 1px dashed var(--color-borde); margin: 1rem 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: bold;">
+          <span>Total a Pagar:</span>
+          <span id="monto-total-calc" style="color: var(--color-secundario);">$0.00 USD</span>
+        </div>
+
+        <button id="btn-ir-contacto" onclick="irAContacto()" class="btn-submit animated-btn" style="margin-top: 1.2rem; display: none;">
+          📩 Ir a Contacto para Formalizar Inscripción
+        </button>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE VIDEO MULTIMEDIA YOUTUBE -->
+    <section class="aesthetic-card" style="margin-bottom: 3rem;">
+      <h2 data-key="video_section_title" style="color: var(--color-primario); font-size: 1.6rem; margin-bottom: 0.5rem;">🎬 Galería de Video y Muestras de Baile</h2>
+      <p data-key="video_section_desc" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Selecciona una disciplina para cargar la demostración en video:</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-bottom: 1.5rem;">
+        <button class="audio-pad-btn animated-btn" onclick="changeDanceVideo('https://www.youtube.com/embed/ELmCZUuiBKg?si=lho0lLS27DmQD_ty', 'Cumbia Chorrerana')">Proyecciones PATRIA - Cumbia Chorrerana</button>
+        <button class="audio-pad-btn animated-btn" onclick="changeDanceVideo('https://www.youtube.com/embed/6FHPcnG2vfI?si=t9TOTd31aJ-lPlvP', 'Ballet Clásico El Lago de los Cisnes')">Bolshoi Ballet - El Lago de los Cisnes</button>
+        <button class="audio-pad-btn animated-btn" onclick="changeDanceVideo('https://www.youtube.com/embed/m5_TXCM0SIo?si=bvrZL8ANsts6v5Bo', 'Baile de Faena Chiricana')">Faena Chiricana - Tumba Caña y Molienda</button>
+      </div>
+
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <iframe id="dance-video-frame" style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border:0;" src="https://www.youtube.com/embed/ELmCZUuiBKg?si=lho0lLS27DmQD_ty" title="Reproductor de Danza" allowfullscreen></iframe>
+      </div>
+      <p id="video-title" style="text-align: center; margin-top: 0.8rem; font-weight: 600; font-size: 0.9rem; color: var(--color-primario);">Reproduciendo: Proyecciones PATRIA - Cumbia Chorrerana</p>
+    </section>
+
+    <!-- AUDIO PAD INTERACTIVO -->
+    <section class="aesthetic-card" style="margin: 3rem 0; border-left: 6px solid var(--color-secundario);">
+      <h2 data-key="audio_title" style="color: var(--color-secundario); font-size: 1.8rem; margin-bottom: 0.5rem;">🎵 Muestra Sonora: Ritmos Tradicionales</h2>
+      <p data-key="audio_desc" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Haz clic para escuchar las muestras acústicas:</p>
+
+       <audio id="dance-audio-player"></audio>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('Se fué por la quebra.mp3', 'Tambor Norte')">🥁 Tambor Norte</button>
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('Cumbia Quiéralo Comadre.mp3', 'Cumbia Santeña')">🪗 Cumbia Santeña</button>
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('Adagio (Le Corsaire).mp3', 'Le Corsaire')">🎼 Adagio Ballet El Corsario</button>
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('Décima el Brazito parte 2 Bebito Vargas - Décimas de mi Panamá.mp3', 'Décima en torrente de llanto')">Torrente de llanto.</button>
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('El lago de los Cisnes - de Tchaikovsky.mp3', 'El lago de los Cisnes')">El Lago de los Cisnes.</button>
+        <button class="audio-pad-btn animated-btn" onclick="playAudioBeat('Los Sentimientos del Alma.mp3', 'Cumbia tradicional')">Cumbia tradicional.</button>
+      </div>
+
+      <div style="text-align: center; margin-top: 1rem;">
+        <p id="audio-status" style="font-size: 0.85rem; color: var(--color-primario); font-weight: 600; min-height: 20px; margin-bottom: 0.5rem;"></p>
+        <button id="btn-stop-audio" onclick="stopAudioBeat()" class="btn-submit animated-btn" style="display: none; width: auto; padding: 0.4rem 1rem; font-size: 0.8rem;">
+          ⏹ Detener Música
+        </button>
+      </div>
+    </section>
+
+    <!-- PHOTO DUMP EN FILAS CON COMENTARIOS -->
+    <section class="aesthetic-card" style="margin-bottom: 3rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <div>
+          <h2 data-key="dump_title">✨ Photo Dump: Momentos del Ballet & Folklore</h2>
+          <p data-key="dump_desc" style="font-size: 0.9rem;">Sube o explora momentos capturados en salas de ensayo y galas tradicionales.</p>
+        </div>
+        <button class="btn-submit animated-btn" data-key="btn_upload" onclick="document.getElementById('photo-upload').click()" style="width: auto; padding: 0.6rem 1.2rem; font-size: 0.85rem; margin-top: 0.5rem;">
+          📸 Subir Foto
+        </button>
+        <input type="file" id="photo-upload" accept="image/*" style="display: none;" onchange="addInteractivePhoto(event)">
+      </div>
+
+      <div id="interactive-dump-container" class="posts-column-container">
+        <article class="post-row-card">
+          <div class="post-media-box">
+            <img src="ensayo folklorico.jpeg" alt="Ensayo Folklórico">
+          </div>
+          <div class="post-content-box">
+            <p class="post-title-editable" contenteditable="true" title="Haz clic para editar">
+              Garbo y donaire 👑 (Clic para editar)
+            </p>
+            <div class="comments-section">
+              <div class="comments-list">
+                <p class="comment-item"><strong>Elena:</strong> ¡Hermoso vestuario y postura!</p>
+              </div>
+              <form onsubmit="addComment(event, this)" class="comment-form">
+                <input type="text" placeholder="Escribe un comentario..." required>
+                <button type="submit" class="animated-btn">💬 Comentar</button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-row-card">
+          <div class="post-media-box">
+            <img src="zapatillas de ballet.jpg" alt="Ballet">
+          </div>
+          <div class="post-content-box">
+            <p class="post-title-editable" contenteditable="true" title="Haz clic para editar">
+              Pasión en puntas 🩰 (Clic para editar)
+            </p>
+            <div class="comments-section">
+              <div class="comments-list">
+                <p class="comment-item"><strong>Carlos:</strong> Excelente técnica de trabajo en barra.</p>
+              </div>
+              <form onsubmit="addComment(event, this)" class="comment-form">
+                <input type="text" placeholder="Escribe un comentario..." required>
+                <button type="submit" class="animated-btn">💬 Comentar</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRIVIA CULTURAL -->
+    <section class="aesthetic-card" style="margin-bottom: 3rem; text-align: center; border: 2px dashed var(--color-primario);">
+      <h2 data-key="quiz_title" style="color: var(--color-primario); font-size: 1.6rem; margin-bottom: 0.5rem;">
+        💡 Trivia Cultural: Ballet, Instrumentos y Folklore
+      </h2>
+      <p id="quiz-question" style="font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0; min-height: 50px;">
+        Cargando pregunta...
+      </p>
+      <div id="quiz-options" style="display: flex; flex-direction: column; gap: 0.8rem; max-width: 450px; margin: 0 auto;"></div>
+      <p id="quiz-feedback" style="margin-top: 1.2rem; font-weight: bold; min-height: 28px; font-size: 1rem;"></p>
+      <button onclick="cargarSiguientePreguntaTrivia()" class="btn-submit animated-btn" style="width: auto; padding: 0.5rem 1.2rem; margin-top: 1rem; font-size: 0.85rem;">
+        🔄 Siguiente Pregunta
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 MundoDanza - Preservando el arte y la tradición.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
